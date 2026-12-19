@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+<title>HeartLink · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0716;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--txt:#f6f1ff;--mut:#b7aad1;--pink:#ff4f93;--violet:#8b5cf6;--blue:#38bdf8;--grad:linear-gradient(135deg,#ff4f93,#8b5cf6 60%,#38bdf8)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100dvh;display:flex;flex-direction:column}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,rgba(255,79,147,.22),transparent 45%),radial-gradient(circle at 85% 90%,rgba(109,61,240,.25),transparent 45%)}
+main{flex:1;padding:24px 16px;max-width:1200px;width:100%;margin:0 auto}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.login{max-width:380px;margin:12vh auto 0;text-align:center;animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.login h2{margin:8px 0 18px}
+input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--txt);font:inherit;outline:none}
+input:focus{border-color:var(--pink)}
+.btn{margin-top:14px;width:100%;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#fff;font:600 1rem 'Outfit',system-ui,sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.err{color:#ff8fa8;font-size:.86rem;margin-top:10px;min-height:1.2em}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.5rem;display:flex;align-items:center;gap:10px}
+header h1 i{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-style:normal}
+.live{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:#34d399;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.tile{padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);animation:in .6s both;transition:.3s}
+.tile:hover{transform:translateY(-4px);border-color:var(--violet)}
+.tile small{color:var(--mut);font-size:.76rem;text-transform:uppercase;letter-spacing:1.2px}
+.tile b{display:block;font-size:2rem;margin-top:6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ratio{margin:0 0 18px}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;display:flex;margin:12px 0 8px}
+.bar i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar .m{background:var(--blue)}.bar .f{background:var(--pink)}
+.leg{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut)}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px}
+select{padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--txt);font:inherit}
+.wrapt{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:860px}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:.74rem;text-transform:uppercase;letter-spacing:1.1px;padding:10px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+tr{transition:.2s}tbody tr:hover{background:rgba(255,255,255,.04)}
+.tag{padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:500}
+.s-waiting{background:rgba(250,204,21,.15);color:#fde68a}.s-chatting{background:rgba(52,211,153,.15);color:#6ee7b7}
+.s-idle{background:rgba(56,189,248,.15);color:#7dd3fc}.s-offline{background:rgba(255,255,255,.08);color:var(--mut)}.s-banned{background:rgba(255,79,147,.18);color:#ff9fc0}
+.g-male{color:var(--blue)}.g-female{color:var(--pink)}
+.act{padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font:inherit;font-size:.8rem;transition:.2s}
+.act:hover{border-color:var(--pink)}
+.mono{font-family:ui-monospace,monospace;font-size:.78rem;color:var(--mut)}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+.sw{position:relative;width:52px;height:30px;flex:none}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.15);cursor:pointer;transition:.3s}.sw span:before{content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;border-radius:50%;background:#fff;transition:.3s}.sw input:checked+span{background:var(--grad)}.sw input:checked+span:before{transform:translateX(22px)}
+.bothead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.bothead h3{font-size:1.1rem}
+.addbot{display:grid;grid-template-columns:1.2fr 1fr .6fr 1.6fr auto;gap:8px;margin-bottom:12px}.addbot input,.addbot select{min-width:0}
+@media(max-width:760px){.addbot{grid-template-columns:1fr 1fr}}
+footer{padding:14px 16px;text-align:center;font-size:.82rem;color:var(--mut)}
+footer b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main>
+  <div class="glass login" id="login">
+    <div style="font-size:2.2rem">♥</div>
+    <h2>HeartLink Admin</h2>
+    <input type="password" id="pw" placeholder="Admin password" autofocus>
+    <button class="btn" id="go">Sign in</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="dash" hidden>
+    <header>
+      <h1><i>♥</i> HeartLink Admin</h1>
+      <div class="live"><span class="dot"></span> Live · updates every 3s <button class="act" id="out" style="margin-left:10px">Sign out</button></div>
+    </header>
+    <div class="tiles" id="tiles"></div>
+    <div class="glass ratio">
+      <div class="leg"><span>👦 Males online: <b id="om">0</b> (total <b id="tm">0</b>)</span><span>👧 Females online: <b id="of">0</b> (total <b id="tf">0</b>)</span></div>
+      <div class="bar"><i class="m" id="barM" style="width:50%"></i><i class="f" id="barF" style="width:50%"></i></div>
+    </div>
+    <div class="glass" style="margin-bottom:18px">
+      <div class="bothead">
+        <div><h3>🤖 Fake starter users (bots)</h3><div class="note" style="margin:4px 0 0">When no real boy/girl is available, a waiting user is matched with one of these after a few seconds. Real users always get priority.</div></div>
+        <div style="display:flex;align-items:center;gap:10px"><span class="mono" id="botState">ON</span><label class="sw"><input type="checkbox" id="botToggle"><span></span></label><button class="act" id="botClear">Remove all</button></div>
+      </div>
+      <div class="addbot">
+        <input id="bAlias" placeholder="Nickname" maxlength="20">
+        <select id="bGender"><option value="female">Female</option><option value="male">Male</option></select>
+        <input id="bAge" type="number" min="18" max="60" placeholder="Age" value="21">
+        <input id="bInt" placeholder="Interests: Music, Movies">
+        <button class="act" id="bAdd">+ Add bot</button>
+      </div>
+      <div class="wrapt"><table style="min-width:600px"><thead><tr><th>Nickname</th><th>Gender</th><th>Age</th><th>Interests</th><th>Chats so far</th><th></th></tr></thead><tbody id="botRows"></tbody></table></div>
+    </div>
+    <div class="glass">
+      <div class="tools">
+        <input id="q" placeholder="Search nickname, interest, IP…">
+        <select id="fs"><option value="">All status</option><option>chatting</option><option>waiting</option><option>idle</option><option>offline</option><option>banned</option></select>
+        <select id="fg"><option value="">All genders</option><option value="male">Male</option><option value="female">Female</option></select>
+      </div>
+      <div class="wrapt"><table>
+        <thead><tr><th>Nickname</th><th>Gender</th><th>Age</th><th>Interests</th><th>Status</th><th>Chatting with</th><th>Msgs</th><th>Matches</th><th>Reports</th><th>IP</th><th>Last seen</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="note">Message contents are relayed live and are never stored or shown here. Only profile details and activity counts are visible to the admin.</div>
+    </div>
+  </div>
+</main>
+<footer>Founder <b>Abir</b> · DIU CSE ♥</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let token = null, users = [], timer = null;
+try { token = sessionStorage.getItem('hl_admin'); } catch (_) {}
+
+const api = (url, opt = {}) => fetch(url, { ...opt, headers: { 'content-type': 'application/json', 'x-admin-token': token || '', ...(opt.headers || {}) } })
+  .then((r) => { if (r.status === 401) { logout(); throw new Error('auth'); } return r.json(); });
+
+async function login() {
+  $('#err').textContent = '';
+  const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: $('#pw').value }) });
+  const d = await r.json();
+  if (!r.ok) return $('#err').textContent = d.error || 'Failed';
+  token = d.token; try { sessionStorage.setItem('hl_admin', token); } catch (_) {}
+  start();
+}
+function logout() { token = null; try { sessionStorage.removeItem('hl_admin'); } catch (_) {} clearInterval(timer); $('#dash').hidden = true; $('#login').hidden = false; }
+function start() { $('#login').hidden = true; $('#dash').hidden = false; refresh(); loadBots(); clearInterval(timer); timer = setInterval(refresh, 3000); }
+$('#go').addEventListener('click', login);
+$('#pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+$('#out').addEventListener('click', logout);
+
+const TILES = [['Total users', 'totalUsers'], ['Online now', 'online'], ['Waiting', 'waiting'], ['In chat', 'chatting'], ['Active chats', 'activeChats'], ['Chats with bots', 'botChats'], ['Total matches', 'totalMatches'], ['Messages sent', 'totalMessages'], ['Reported', 'reported'], ['Banned', 'banned']];
+const shown = {};
+function countTo(el, to, key) {
+  const from = shown[key] || 0; shown[key] = to; if (from === to) { el.textContent = to; return; }
+  const t0 = performance.now();
+  (function step(t) { const p = Math.min(1, (t - t0) / 600); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+}
+function renderStats(s) {
+  const box = $('#tiles');
+  if (!box.children.length) TILES.forEach(([l, k], i) => { const d = document.createElement('div'); d.className = 'tile'; d.style.animationDelay = i * 60 + 'ms'; const sm = document.createElement('small'); sm.textContent = l; const b = document.createElement('b'); b.id = 't_' + k; d.append(sm, b); box.appendChild(d); });
+  TILES.forEach(([, k]) => countTo($('#t_' + k), s[k], k));
+  $('#om').textContent = s.onlineMale; $('#of').textContent = s.onlineFemale; $('#tm').textContent = s.male; $('#tf').textContent = s.female;
+  const tot = s.male + s.female || 1; $('#barM').style.width = (s.male / tot * 100) + '%'; $('#barF').style.width = (s.female / tot * 100) + '%';
+}
+const ago = (t) => { if (!t) return '-'; const s = Math.floor((Date.now() - t) / 1000); if (s < 10) return 'just now'; if (s < 60) return s + 's ago'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago'; };
+function td(text, cls) { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; }
+function renderRows() {
+  const q = $('#q').value.toLowerCase(), fs = $('#fs').value, fg = $('#fg').value;
+  const body = $('#rows'); body.textContent = '';
+  users.filter((u) => (!fs || u.status === fs) && (!fg || u.gender === fg) && (!q || [u.alias, u.ip, (u.interests || []).join(' ')].join(' ').toLowerCase().includes(q))).forEach((u) => {
+    const tr = document.createElement('tr');
+    tr.append(td(u.alias), td(u.gender === 'female' ? '👧 Female' : '👦 Male', 'g-' + u.gender), td(u.age), td((u.interests || []).join(', ') || '-'));
+    const st = document.createElement('td'); const tg = document.createElement('span'); tg.className = 'tag s-' + u.status; tg.textContent = u.status; st.appendChild(tg); tr.appendChild(st);
+    tr.append(td(u.partner || '-'), td(u.msgs), td(u.matches), td(u.reports), td(u.ip || '-', 'mono'), td(ago(u.lastSeen)));
+    const a = document.createElement('td'); const b = document.createElement('button'); b.className = 'act'; b.textContent = u.banned ? 'Unban' : 'Ban';
+    b.onclick = async () => { if (!u.banned && !confirm('Ban ' + u.alias + '?')) return; await api('/api/admin/ban', { method: 'POST', body: JSON.stringify({ uid: u.uid, ban: !!u.banned ? false : true }) }); refresh(); };
+    a.appendChild(b); tr.appendChild(a); body.appendChild(tr);
+  });
+  if (!body.children.length) { const tr = document.createElement('tr'); const c = td('No users yet'); c.colSpan = 12; c.style.textAlign = 'center'; tr.appendChild(c); body.appendChild(tr); }
+}
+async function loadBots() {
+  const d = await api('/api/admin/bots');
+  $('#botToggle').checked = d.enabled; $('#botState').textContent = d.enabled ? 'ON' : 'OFF';
+  const body = $('#botRows'); body.textContent = '';
+  d.list.forEach((b) => {
+    const tr = document.createElement('tr');
+    tr.append(td(b.alias), td(b.gender === 'female' ? '👧 Female' : '👦 Male', 'g-' + b.gender), td(b.age), td((b.interests || []).join(', ') || '-'), td(b.chats || 0));
+    const a = document.createElement('td'); const x = document.createElement('button'); x.className = 'act'; x.textContent = 'Remove';
+    x.onclick = async () => { await api('/api/admin/bots/' + b.id, { method: 'DELETE' }); loadBots(); };
+    a.appendChild(x); tr.appendChild(a); body.appendChild(tr);
+  });
+  if (!d.list.length) { const tr = document.createElement('tr'); const c = td('No bots. New users will only match with real people.'); c.colSpan = 6; c.style.textAlign = 'center'; tr.appendChild(c); body.appendChild(tr); }
+}
+$('#botToggle').addEventListener('change', async (e) => { await api('/api/admin/bots/toggle', { method: 'POST', body: JSON.stringify({ enabled: e.target.checked }) }); loadBots(); });
+$('#botClear').addEventListener('click', async () => { if (confirm('Remove ALL bots?')) { await api('/api/admin/bots/clear', { method: 'POST', body: '{}' }); loadBots(); } });
+$('#bAdd').addEventListener('click', async () => {
+  const r = await api('/api/admin/bots', { method: 'POST', body: JSON.stringify({ alias: $('#bAlias').value, gender: $('#bGender').value, age: $('#bAge').value, interests: $('#bInt').value }) });
+  if (r.error) return alert(r.error);
+  $('#bAlias').value = ''; $('#bInt').value = ''; loadBots();
+});
+async function refresh() { try { const [s, u] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users')]); renderStats(s); users = u; renderRows(); } catch (_) {} }
+['q', 'fs', 'fg'].forEach((id) => $('#' + id).addEventListener('input', renderRows));
+if (token) start();
+</script>
+</body>
+</html>
